@@ -1,0 +1,5 @@
+1001|The C Programming Language|Dennis Ritchie|Computer Science|15|45.50
+1002|Clean Code|Robert C. Martin|Software Engineering|10|39.99
+1003|Structure and Interpretation of Computer Programs|Harold Abelson|Computer Science|8|55.00
+1004|Introduction to Algorithms|Thomas H. Cormen|Algorithms|6|85.00
+1005|The Pragmatic Programmer|Andrew Hunt|Software Engineering|12|42.00
