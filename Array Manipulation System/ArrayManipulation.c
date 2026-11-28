@@ -92,8 +92,7 @@ int main() {
   while (1) {
     printHeader("MAIN DASHBOARD");
 
-    printf("  CURRENT STATE: Size = %d / %d elements | Status: %s\n\n", size,
-           MAX_CAPACITY,
+    printf("  CURRENT STATE: Size = %d / %d elements | Status: %s\n\n", size, MAX_CAPACITY,
            (size == 0)              ? "Empty"
            : (size == MAX_CAPACITY) ? "Full"
                                     : "Active");
@@ -235,8 +234,7 @@ int readIntBounded(const char *prompt, int minVal, int maxVal) {
     if (val >= minVal && val <= maxVal) {
       return val;
     }
-    printf("  [!] Out of bounds! Please enter a value between %d and %d.\n",
-           minVal, maxVal);
+    printf("  [!] Out of bounds! Please enter a value between %d and %d.\n", minVal, maxVal);
   }
 }
 
@@ -340,8 +338,7 @@ void displayArray() {
     printf("+\n\n");
   }
 
-  printf("  Size: %d | Capacity: %d | Free Slots: %d\n", size, MAX_CAPACITY,
-         MAX_CAPACITY - size);
+  printf("  Size: %d | Capacity: %d | Free Slots: %d\n", size, MAX_CAPACITY, MAX_CAPACITY - size);
 }
 
 /* ========================================================================= */
@@ -387,9 +384,7 @@ void addElement() {
   printHeader("ADD ELEMENT (APPEND)");
 
   if (size >= MAX_CAPACITY) {
-    printf(
-        "  [ERROR] Array is full! Maximum capacity of %d elements reached.\n",
-        MAX_CAPACITY);
+    printf("  [ERROR] Array is full! Maximum capacity of %d elements reached.\n", MAX_CAPACITY);
     pauseScreen();
     return;
   }
@@ -498,8 +493,7 @@ void deleteElement() {
         arr[i] = arr[i + 1];
       }
       size--;
-      printf("\n  [SUCCESS] Removed first occurrence of %d at index [%d].\n",
-             target, found);
+      printf("\n  [SUCCESS] Removed first occurrence of %d at index [%d].\n", target, found);
     }
   } else if (choice == 3) {
     int target = readInt("  Enter value to delete all occurrences of: ");
@@ -518,8 +512,7 @@ void deleteElement() {
     if (removeCount == 0) {
       printf("\n  [NOT FOUND] Value %d does not exist in array.\n", target);
     } else {
-      printf("\n  [SUCCESS] Removed %d occurrence(s) of value %d.\n",
-             removeCount, target);
+      printf("\n  [SUCCESS] Removed %d occurrence(s) of value %d.\n", removeCount, target);
     }
   } else {
     printf("\n  [CANCELLED] Deletion cancelled.\n");
@@ -540,8 +533,7 @@ void clearArray() {
 
   printf("  WARNING: This will remove all %d elements.\n", size);
   char buf[32];
-  readLine(buf, sizeof(buf),
-           "  Are you sure you want to clear the entire array? (y/N): ");
+  readLine(buf, sizeof(buf), "  Are you sure you want to clear the entire array? (y/N): ");
   if (buf[0] == 'y' || buf[0] == 'Y') {
     size = 0;
     printf("\n  [CLEARED] Array has been reset to size 0.\n");
@@ -798,10 +790,9 @@ void showSummary() {
   printf("  * Positive Numbers      : %d\n", posCount);
   printf("  * Negative Numbers      : %d\n", negCount);
   printf("  * Zeroes                : %d\n", zeroCount);
-  printf("  * Sorted Status         : %s\n",
-         isArraySortedAscending()    ? "Ascending"
-         : isArraySortedDescending() ? "Descending"
-                                     : "Unsorted");
+  printf("  * Sorted Status         : %s\n", isArraySortedAscending()    ? "Ascending"
+                                             : isArraySortedDescending() ? "Descending"
+                                                                         : "Unsorted");
 
   pauseScreen();
 }
@@ -925,8 +916,7 @@ void findMode() {
 
   printf("\n  MODE CALCULATION:\n");
   if (maxFreq <= 1) {
-    printf(
-        "  * Mode: All elements appear with frequency = 1 (No unique mode).\n");
+    printf("  * Mode: All elements appear with frequency = 1 (No unique mode).\n");
   } else {
     printf("  * Maximum Frequency: %d times\n", maxFreq);
     printf("  * Mode Element(s)  : ");
@@ -1165,8 +1155,7 @@ void rotateArrayRight() {
   }
 
   displayArray();
-  int k =
-      readIntBounded("  Enter number of steps to rotate Right: ", 1, 100000);
+  int k = readIntBounded("  Enter number of steps to rotate Right: ", 1, 100000);
   k = k % size;
 
   if (k == 0) {
@@ -1330,8 +1319,7 @@ void filterArray() {
   int dropped = size - writeIdx;
   size = writeIdx;
 
-  printf("\n  [FILTER APPLIED] Kept %d element(s), dropped %d element(s).\n",
-         size, dropped);
+  printf("\n  [FILTER APPLIED] Kept %d element(s), dropped %d element(s).\n", size, dropped);
   displayArray();
   pauseScreen();
 }
@@ -1374,8 +1362,7 @@ void fillRandom() {
   }
 
   printf("  Currently free slots in array: %d\n", available);
-  int count =
-      readIntBounded("  How many random numbers to generate? ", 1, available);
+  int count = readIntBounded("  How many random numbers to generate? ", 1, available);
   int minVal = readInt("  Enter minimum range value: ");
   int maxVal = readInt("  Enter maximum range value: ");
 
@@ -1433,8 +1420,7 @@ void batchAdd() {
     }
   }
 
-  printf("\n  [SUCCESS] Successfully added %d number(s) to the array.\n",
-         addedCount);
+  printf("\n  [SUCCESS] Successfully added %d number(s) to the array.\n", addedCount);
   displayArray();
   pauseScreen();
 }
@@ -1510,8 +1496,7 @@ void loadFromFile() {
 
   FILE *fp = fopen(filename, "r");
   if (!fp) {
-    printf("\n  [ERROR] Could not open file '%s' (file may not exist)!\n",
-           filename);
+    printf("\n  [ERROR] Could not open file '%s' (file may not exist)!\n", filename);
     pauseScreen();
     return;
   }
@@ -1542,8 +1527,7 @@ void loadFromFile() {
   }
   fclose(fp);
 
-  printf("\n  [SUCCESS] Successfully loaded %d element(s) from '%s'!\n", size,
-         filename);
+  printf("\n  [SUCCESS] Successfully loaded %d element(s) from '%s'!\n", size, filename);
   displayArray();
   pauseScreen();
 }
