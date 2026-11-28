@@ -10,6 +10,7 @@ A collection of interactive console-based applications and data structure implem
 | :--- | :--- | :--- |
 | **[Array Manipulation System](./Array%20Manipulation%20System/)** | Visual array CRUD operations, linear/binary search, bubble sort, statistics (mean, median, mode, primes), transformations, filtering, bulk input, and persistence in `array_data.txt`. | [`Array Manipulation System/`](./Array%20Manipulation%20System/) |
 | **[Library Management System](./Library%20Management%20System/)** | Book catalog management with CRUD operations, search & filtering, ASCII tabular views, and persistent storage in `data.txt`. | [`Library Management System/`](./Library%20Management%20System/) |
+| **[Tic Tac Toe](./Tic%20Tac%20Toe/)** | Interactive console game with Player vs Player, Easy AI, and Unbeatable Minimax AI modes, live scoreboard, last-move tracking, and single-screen terminal refresh. | [`Tic Tac Toe/`](./Tic%20Tac%20Toe/) |
 
 ---
 
